@@ -106,6 +106,78 @@ function prueba() {
 }
 
 /* ---------------------------------------------------------------------
+   PREPARAR LA HOJA (ejecútala una vez desde el editor: ▶ Ejecutar).
+   - Agrega al final las columnas "Fecha de respuesta / cambio de permiso" y "Notas".
+   - Pone listas desplegables (Sí / No / Pendiente) y colores en las columnas de promociones.
+   - Crea la pestaña "Para invitar", que se llena sola con quienes aceptaron invitaciones.
+   Se puede volver a ejecutar sin problema.
+   --------------------------------------------------------------------- */
+const COLUMNAS_EXTRA = ["Fecha de respuesta / cambio de permiso", "Notas (bajas, pedidos, observaciones)"];
+const NOMBRE_HOJA_INVITAR = "Para invitar";
+
+function prepararHoja() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const hoja = obtenerHoja();
+  const maxFilas = Math.max(hoja.getMaxRows(), 1000);
+  if (hoja.getMaxRows() < maxFilas) hoja.insertRowsAfter(hoja.getMaxRows(), maxFilas - hoja.getMaxRows());
+
+  // 1. Columnas extra al final (después de "ID")
+  const colExtra = ENCABEZADOS.length + 1;
+  if (hoja.getMaxColumns() < colExtra + 1) hoja.insertColumnsAfter(hoja.getMaxColumns(), colExtra + 1 - hoja.getMaxColumns());
+  hoja.getRange(1, colExtra, 1, 2).setValues([COLUMNAS_EXTRA])
+    .setFontWeight("bold").setBackground("#C8962E").setFontColor("#0B1F4B").setWrap(true);
+  hoja.getRange(2, colExtra, maxFilas - 1, 1).setNumberFormat("dd/mm/yyyy")
+    .setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).build());
+
+  // 2. Listas desplegables y colores en las columnas de promociones
+  const colEst = ENCABEZADOS.indexOf("Promociones estudiante") + 1;
+  const colRep = ENCABEZADOS.indexOf("Promociones representante") + 1;
+  const rangos = [hoja.getRange(2, colEst, maxFilas - 1, 1), hoja.getRange(2, colRep, maxFilas - 1, 1)];
+  const lista = SpreadsheetApp.newDataValidation().requireValueInList(["Sí", "No", "Pendiente"], true).setAllowInvalid(false).build();
+  rangos.forEach(function (r) { r.setDataValidation(lista); });
+  const reglas = hoja.getConditionalFormatRules().filter(function (regla) {
+    return !regla.getRanges().some(function (r) { return r.getColumn() === colEst || r.getColumn() === colRep; });
+  });
+  reglas.push(
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("Sí").setBackground("#D9F2E3").setFontColor("#13693A").setRanges(rangos).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("No").setBackground("#FDECEA").setFontColor("#9B2C22").setRanges(rangos).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("Pendiente").setBackground("#FBF3E2").setFontColor("#9A6F17").setRanges(rangos).build()
+  );
+  hoja.setConditionalFormatRules(reglas);
+
+  // 3. Pestaña "Para invitar" (se actualiza sola; no se escribe en ella)
+  let inv = libro.getSheetByName(NOMBRE_HOJA_INVITAR);
+  if (!inv) inv = libro.insertSheet(NOMBRE_HOJA_INVITAR, 1);
+  inv.clear();
+  const L = function (n) { return letraColumna(n); };
+  const R = "'" + NOMBRE_HOJA + "'!";
+  const datos = R + "B2:" + L(ENCABEZADOS.indexOf("Curso") + 1); // B: Nombre ... F: Curso
+  inv.getRange("A1").setValue("Estudiantes que aceptan invitaciones");
+  inv.getRange("A2:D2").setValues([["Estudiante", "Celular del estudiante", "Colegio", "Curso"]]);
+  inv.getRange("A3").setFormula('=IFERROR(CHOOSECOLS(FILTER(' + datos + ',' + R + L(colEst) + '2:' + L(colEst) + '="Sí"),1,2,4,5),"Todavía nadie")');
+  inv.getRange("F1").setValue("Representantes que aceptan invitaciones");
+  inv.getRange("F2:I2").setValues([["Estudiante", "Celular del representante", "Colegio", "Curso"]]);
+  inv.getRange("F3").setFormula('=IFERROR(CHOOSECOLS(FILTER(' + datos + ',' + R + L(colRep) + '2:' + L(colRep) + '="Sí"),1,3,4,5),"Todavía nadie")');
+  inv.getRange("A1:I1").setFontWeight("bold").setFontSize(12).setFontColor("#0B1F4B");
+  [inv.getRange("A2:D2"), inv.getRange("F2:I2")].forEach(function (r) {
+    r.setFontWeight("bold").setBackground("#0B1F4B").setFontColor("#FFFFFF");
+  });
+  inv.getRange("B:B").setNumberFormat("@");
+  inv.getRange("G:G").setNumberFormat("@");
+  inv.setFrozenRows(2);
+  inv.setColumnWidths(1, 9, 170);
+  inv.setColumnWidth(5, 30);
+  inv.getRange("A1").setNote("Esta pestaña se llena sola con los \"Sí\" de la pestaña Resultados. No escribas aquí.");
+  console.log("Hoja preparada.");
+}
+
+function letraColumna(n) {
+  let s = "";
+  while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
+/* ---------------------------------------------------------------------
    Utilidades
    --------------------------------------------------------------------- */
 function validar(d) {
