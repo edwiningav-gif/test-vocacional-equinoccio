@@ -189,11 +189,17 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
 .bloque-telefonos{background:var(--azul-claro);border-radius:14px;padding:.85rem .85rem .1rem;margin-bottom:.85rem}
 .bloque-telefonos p{margin:0 0 .7rem;color:var(--azul);font-weight:700;font-size:.95rem}
 .campo-check{display:flex;gap:.7rem;align-items:flex-start;background:var(--dorado-claro);border:2px solid var(--dorado);border-radius:14px;padding:.8rem .85rem;margin-bottom:.4rem}
+.campo-check.opcional{background:var(--azul-claro);border-color:#CDD5E6}
 .campo-check.invalido{border-color:#C0392B}
 .campo-check input{width:24px;height:24px;flex:0 0 24px;margin:.1rem 0 0;accent-color:var(--azul)}
 .campo-check label{font-size:.92rem;line-height:1.4;color:var(--azul)}
-#error-autoriza{display:block;color:#B03A2E;font-weight:700;font-size:.9rem;margin:0 0 .85rem}
-#error-autoriza:empty{display:none}
+.error-check{display:block;color:#B03A2E;font-weight:700;font-size:.9rem;margin:0 0 .85rem}
+.error-check:empty{display:none;margin:0}
+.aviso-privacidad{border:2px solid #CDD5E6;border-radius:14px;padding:.2rem .85rem;margin:0 0 .85rem;background:var(--blanco)}
+.aviso-privacidad summary{cursor:pointer;font-weight:800;color:var(--azul);padding:.55rem 0}
+.aviso-privacidad h3{font-size:1rem;margin:.8rem 0 .3rem}
+.aviso-privacidad p,.aviso-privacidad li{font-size:.88rem;line-height:1.45;margin:.25rem 0}
+.aviso-privacidad ul{padding-left:1.1rem;margin:.25rem 0 .6rem}
 .estado-envio{border-radius:14px;padding:.75rem .9rem;font-weight:700;margin:0 0 .85rem;line-height:1.35}
 .estado-envio.enviando{background:var(--azul-claro);color:var(--azul)}
 .estado-envio.ok{background:#E6F6EC;color:#13693A}
@@ -529,7 +535,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
         <div class="parte-item"><strong>Parte 2 · Aptitudes</strong>18 ejercicios cortos de razonamiento verbal, numérico y lógico-abstracto. Aquí sí hay respuestas correctas.</div>
       </div>
       <p style="margin:0;color:#EAF0FB">Ten a mano papel y lápiz (sin calculadora). Responde con calma y con sinceridad.</p>
-      <p class="nota-privacidad">🔒 Al terminar, tus resultados se envían solo al Pre Equinoccio para preparar tu informe. No los compartimos con nadie más.</p>
+      <p class="nota-privacidad">🔒 Al terminar, tus resultados se envían solo al Pre Equinoccio para enviarte tu informe. No vendemos ni compartimos tus datos.</p>
     </div>
 
     <!-- Aviso si hay un test a medias guardado -->
@@ -580,12 +586,51 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
         </select>
       </div>
 
+      <details class="aviso-privacidad" id="aviso-privacidad">
+        <summary>📄 Lee el aviso de privacidad</summary>
+        <h3>¿Quién es responsable de tus datos?</h3>
+        <p>Preuniversitario Equinoccio, Cacha XV N5-174 y Capitán Geovanny Calles, Plaza Apolo, tercer piso, Cuatro Esquinas, Calderón, Quito. Contacto: <a href="mailto:ecequinoccioedu@gmail.com">ecequinoccioedu@gmail.com</a> · WhatsApp 098 558 1849.</p>
+        <h3>¿Qué datos recogemos?</h3>
+        <p>Tu nombre, tu celular, el celular de tu representante, tu colegio y tu curso (estos dos son opcionales), y tus respuestas y resultados del test.</p>
+        <h3>¿Para qué los usamos?</h3>
+        <ul>
+          <li>Calcular tus resultados y enviarte a ti y a tu representante el informe por WhatsApp.</li>
+          <li>Elaborar estadísticas internas, sin nombres, para mejorar nuestra orientación vocacional y nuestras clases.</li>
+          <li><strong>Solo si marcas la casilla opcional:</strong> invitarte a simuladores gratuitos y ofrecerte cursos de preparación del Pre Equinoccio por WhatsApp o llamada.</li>
+        </ul>
+        <p>A tu representante le enviaremos el informe. Solo le enviaremos invitaciones u ofertas si él o ella lo acepta.</p>
+        <h3>¿Con qué base legal?</h3>
+        <p>Tu consentimiento, que marcas abajo (arts. 7 y 8 de la Ley Orgánica de Protección de Datos Personales). Si tienes menos de 15 años, se necesita la autorización de tu representante (art. 21).</p>
+        <h3>Sobre tu perfil</h3>
+        <p>El test arma automáticamente un perfil de tus intereses y aptitudes. Es solo orientativo: no se usa para tomar decisiones sobre ti (por ejemplo, admisiones o precios).</p>
+        <h3>¿Dónde se guardan y por cuánto tiempo?</h3>
+        <p>En una hoja de cálculo de Google de la cuenta del Pre Equinoccio. Google puede guardar la información en servidores fuera del Ecuador. Conservamos tus datos hasta 2 años después de que hagas el test, o menos si pides que los eliminemos. No los vendemos ni los compartimos con otras empresas.</p>
+        <h3>Tus derechos</h3>
+        <p>Puedes pedir ver, corregir, actualizar o eliminar tus datos, oponerte a su uso, pedir una copia y retirar tu autorización cuando quieras. Escribe a <a href="mailto:ecequinoccioedu@gmail.com">ecequinoccioedu@gmail.com</a> o responde "NO" a cualquiera de nuestros mensajes. Retirar tu autorización no afecta lo que ya se hizo antes. Si no te respondemos, puedes presentar un reclamo ante la Superintendencia de Protección de Datos Personales.</p>
+        <h3>Si no das los datos obligatorios</h3>
+        <p>No podremos registrar tu test ni enviarte el informe. Si los escribes mal, el informe no llegará.</p>
+      </details>
+
       <div class="campo-check" id="caja-autoriza">
         <input id="campo-autoriza" name="autoriza" type="checkbox" required aria-describedby="error-autoriza">
-        <label for="campo-autoriza"><strong>Autorizo el uso de mis datos *</strong><br>
-          Autorizo al Preuniversitario Equinoccio a registrar mis datos personales, los números de contacto y los resultados de este test, y a usarlos únicamente con fines académicos y de orientación vocacional del Pre Equinoccio, incluido el envío del informe de resultados a mí y a mi representante. Declaro que mi representante conoce y está de acuerdo con este registro.</label>
+        <label for="campo-autoriza"><strong>Acepto el aviso de privacidad *</strong><br>
+          Autorizo al Preuniversitario Equinoccio a usar mis datos y los resultados de este test para darme mi informe, enviarlo a mí y a mi representante, y con fines académicos y de orientación vocacional.</label>
       </div>
-      <span id="error-autoriza" aria-live="polite"></span>
+      <span class="error-check" id="error-autoriza" aria-live="polite"></span>
+
+      <div class="campo-check" id="caja-edad">
+        <input id="campo-edad" name="edad" type="checkbox" required aria-describedby="error-edad">
+        <label for="campo-edad"><strong>Sobre mi edad *</strong><br>
+          Tengo 15 años o más. Si tengo menos de 15 años, mi representante leyó este aviso y autoriza que haga el test.</label>
+      </div>
+      <span class="error-check" id="error-edad" aria-live="polite"></span>
+
+      <div class="campo-check opcional" id="caja-promociones">
+        <input id="campo-promociones" name="promociones" type="checkbox">
+        <label for="campo-promociones"><strong>Quiero recibir novedades <small>(opcional)</small></strong><br>
+          Acepto que el Pre Equinoccio me escriba o me llame para invitarme a simuladores gratuitos y ofrecerme cursos de preparación. Puedo cancelarlo cuando quiera respondiendo "NO".</label>
+      </div>
+
 
       <button type="submit" class="boton boton-dorado boton-bloque">¡Empezar test! 🚀</button>
     </form>
@@ -1110,7 +1155,7 @@ const TOTAL_ITEMS = LISTA_PREGUNTAS.length + LISTA_EJERCICIOS.length; // 78
 let estado = estadoInicial();
 
 function datosVacios() {
-  return { nombre: "", colegio: "", curso: "", telefono: "", telefonoRep: "", autoriza: false, fechaAutorizacion: null };
+  return { nombre: "", colegio: "", curso: "", telefono: "", telefonoRep: "", autoriza: false, edad15: false, promociones: false, fechaAutorizacion: null };
 }
 
 function estadoInicial() {
@@ -1234,6 +1279,8 @@ function prepararBienvenida() {
     $("campo-colegio").value = estado.datos.colegio || "";
     $("campo-curso").value = estado.datos.curso || "";
     $("campo-autoriza").checked = !!estado.datos.autoriza;
+    $("campo-edad").checked = !!estado.datos.edad15;
+    $("campo-promociones").checked = !!estado.datos.promociones;
     if (guardado.fecha) {
       $("texto-continuar").textContent = "Ya terminaste el test en este celular. ¿Quieres ver tus resultados otra vez?";
       $("btn-continuar").textContent = "Ver mis resultados";
@@ -1267,6 +1314,8 @@ function leerDatosFormulario() {
     telefono: normalizarCelular($("campo-telefono").value) || $("campo-telefono").value.trim(),
     telefonoRep: normalizarCelular($("campo-telefono-rep").value) || $("campo-telefono-rep").value.trim(),
     autoriza: autoriza,
+    edad15: $("campo-edad").checked,
+    promociones: $("campo-promociones").checked,
     fechaAutorizacion: autoriza ? (estado.datos.fechaAutorizacion || new Date().toISOString()) : null
   };
 }
@@ -1274,7 +1323,7 @@ function leerDatosFormulario() {
 function marcarError(idCampo, idError, mensaje) {
   const campo = $(idCampo);
   $(idError).textContent = mensaje || "";
-  if (campo.type === "checkbox") $("caja-autoriza").classList.toggle("invalido", !!mensaje);
+  if (campo.type === "checkbox") $(idCampo.replace("campo-", "caja-")).classList.toggle("invalido", !!mensaje);
   else campo.classList.toggle("invalido", !!mensaje);
   campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
   return !mensaje;
@@ -1300,7 +1349,8 @@ function validarFormulario() {
   else if (tel && telRep === tel) msgRep = "El número de tu representante debe ser distinto al tuyo.";
   if (!marcarError("campo-telefono-rep", "error-telefono-rep", msgRep)) errores.push("campo-telefono-rep");
 
-  if (!marcarError("campo-autoriza", "error-autoriza", $("campo-autoriza").checked ? "" : "Para empezar, marca la casilla de autorización de uso de datos.")) errores.push("campo-autoriza");
+  if (!marcarError("campo-autoriza", "error-autoriza", $("campo-autoriza").checked ? "" : "Para empezar, acepta el aviso de privacidad.")) errores.push("campo-autoriza");
+  if (!marcarError("campo-edad", "error-edad", $("campo-edad").checked ? "" : "Para empezar, confirma esta casilla sobre tu edad.")) errores.push("campo-edad");
 
   if (errores.length) {
     $("form-datos").scrollIntoView({ behavior: reducirMovimiento() ? "auto" : "smooth", block: "start" });
@@ -1316,8 +1366,10 @@ function validarFormulario() {
     if ($(id).classList.contains("invalido")) marcarError(id, "error-" + id.replace("campo-", ""), "");
   });
 });
-$("campo-autoriza").addEventListener("change", function () {
-  if (this.checked) marcarError("campo-autoriza", "error-autoriza", "");
+["autoriza", "edad"].forEach(function (k) {
+  $("campo-" + k).addEventListener("change", function () {
+    if (this.checked) marcarError("campo-" + k, "error-" + k, "");
+  });
 });
 
 $("form-datos").addEventListener("submit", function (ev) {
@@ -1813,7 +1865,7 @@ function pintarEstadoEnvio(tipo) {
   caja.className = "estado-envio " + tipo;
   caja.innerHTML = "";
   if (tipo === "enviando") caja.textContent = "⏳ Enviando tus resultados al Pre Equinoccio…";
-  else if (tipo === "ok") caja.textContent = "✅ ¡Listo! Tus resultados llegaron al Pre Equinoccio. Pronto te enviaremos tu informe a ti y a tu representante.";
+  else if (tipo === "ok") caja.textContent = "✅ ¡Listo! Tus resultados llegaron al Pre Equinoccio. Pronto te enviaremos tu informe por WhatsApp a ti y a tu representante.";
   else {
     caja.appendChild(crear("span", "", "⚠️ No pudimos enviar tus resultados (revisa tu conexión a internet)."));
     const btn = crear("button", "boton boton-borde boton-bloque", "Intentar de nuevo");
@@ -1834,6 +1886,8 @@ function datosParaRegistro(r, apt) {
     colegio: d.colegio,
     curso: d.curso,
     autoriza: d.autoriza ? "Sí" : "No",
+    edad15: d.edad15 ? "Sí" : "No",
+    promociones: d.promociones ? "Sí" : "No",
     fechaAutorizacion: d.fechaAutorizacion,
     codigo: r.codigoTexto,
     areasPrincipales: r.codigoNombres,

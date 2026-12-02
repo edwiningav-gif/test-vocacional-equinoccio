@@ -7,6 +7,15 @@
    2. Envía un correo de aviso a CORREO_AVISO con el resumen y dos botones
       de WhatsApp para mandar el informe al estudiante y a su representante.
 
+   Protección de datos (LOPDP):
+   - "Promociones estudiante" = lo que marcó el estudiante en la casilla opcional.
+     Solo a quienes dicen "Sí" se les puede invitar a simuladores u ofrecer cursos.
+   - "Promociones representante" empieza en "Pendiente": el estudiante no puede
+     aceptar por su representante. El mensaje del informe le pregunta si quiere
+     recibir invitaciones; cambia la celda a "Sí" o "No" según lo que responda.
+   - Si alguien responde "NO" o pide borrar sus datos, actualiza o borra su fila.
+   - Los datos se conservan hasta 2 años (así lo dice el aviso de privacidad).
+
    La hoja se descarga como Excel en: Archivo → Descargar → Microsoft Excel (.xlsx).
    ===================================================================== */
 
@@ -25,7 +34,9 @@ const ENCABEZADOS = [
 ].concat(AREAS.map(function (a) { return "Interés " + a[1] + " (%)"; }))
  .concat(APTITUDES.map(function (a) { return "Aptitud " + a[1]; }))
  .concat(["Carreras sugeridas", "WhatsApp estudiante", "WhatsApp representante",
-          "Autoriza uso de datos", "Fecha de autorización", "ID"]);
+          "Acepta aviso de privacidad", "Declara 15+ o autorización del representante",
+          "Promociones estudiante", "Promociones representante",
+          "Fecha de autorización", "ID"]);
 
 /* ---------------------------------------------------------------------
    Punto de entrada: el test envía aquí los datos (POST).
@@ -81,6 +92,8 @@ function prueba() {
     colegio: "U.E. de Prueba",
     curso: "3.º BGU",
     autoriza: "Sí",
+    edad15: "Sí",
+    promociones: "Sí",
     fechaAutorizacion: new Date().toISOString(),
     codigo: "S-A-I",
     areasPrincipales: "Social, Artístico, Investigador",
@@ -102,6 +115,7 @@ function validar(d) {
   if (!/^09\d{8}$/.test(d.telefono)) return "telefono";
   if (!/^09\d{8}$/.test(d.telefonoRep)) return "telefonoRep";
   if (d.autoriza !== "Sí") return "sin autorización";
+  if (d.edad15 !== "Sí") return "sin declaración de edad";
   return "";
 }
 
@@ -136,7 +150,8 @@ function construirFila(d) {
   ];
   AREAS.forEach(function (a) { fila.push(numero(d["interes" + a[0]])); });
   APTITUDES.forEach(function (a) { fila.push(texto(d["aptitud" + a[0]])); });
-  fila.push(texto(d.carreras), "", "", "Sí",
+  fila.push(texto(d.carreras), "", "", "Sí", "Sí",
+            d.promociones === "Sí" ? "Sí" : "No", "Pendiente",
             d.fechaAutorizacion ? new Date(d.fechaAutorizacion) : "", texto(d.id));
   return fila;
 }
@@ -175,6 +190,13 @@ function mensajeInforme(d, paraRepresentante) {
     "• Carreras sugeridas: " + texto(d.carreras),
     "",
     "Este test es orientativo. Para una orientación completa, le invitamos a conocer nuestra OVP + IA.",
+    "",
+    paraRepresentante
+      ? "¿Desea que le avisemos de nuestros simuladores gratuitos y cursos de preparación? Responda SÍ para recibirlos o NO para que no le escribamos más."
+      : (d.promociones === "Sí"
+          ? "Te avisaremos de nuestros simuladores gratuitos y cursos. Si ya no quieres recibir mensajes, responde NO."
+          : "Si quieres que te avisemos de nuestros simuladores gratuitos y cursos, responde SÍ."),
+    "Aviso de privacidad y tus derechos: ecequinoccioedu@gmail.com",
     "“Juntos, aseguremos tu futuro” – Pre Equinoccio"
   ].join("\n");
 }
@@ -200,7 +222,10 @@ function enviarCorreo(d) {
     filaTabla("Código Holland", d.codigo + " (" + d.areasPrincipales + ")");
   AREAS.forEach(function (a) { tabla += filaTabla("Interés " + a[1], numero(d["interes" + a[0]]) + " %"); });
   APTITUDES.forEach(function (a) { tabla += filaTabla("Aptitud " + a[1], d["aptitud" + a[0]]); });
-  tabla += filaTabla("Carreras sugeridas", d.carreras) + filaTabla("Autoriza uso de datos", "Sí");
+  tabla += filaTabla("Carreras sugeridas", d.carreras) +
+    filaTabla("Acepta aviso de privacidad", "Sí") +
+    filaTabla("Promociones estudiante", d.promociones === "Sí" ? "Sí (se le puede invitar)" : "No (solo enviar el informe)") +
+    filaTabla("Promociones representante", "Pendiente: se le pregunta en el mensaje del informe");
 
   const html =
     '<div style="font-family:Arial,sans-serif;color:#3B4660;max-width:640px">' +
