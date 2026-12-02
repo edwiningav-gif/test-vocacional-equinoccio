@@ -57,9 +57,9 @@ function doPost(e) {
     // Celulares como texto (para no perder el 0 inicial) y enlaces de WhatsApp
     hoja.getRange(fila, 3, 1, 2).setNumberFormat("@").setValues([[d.telefono, d.telefonoRep]]);
     const colWa = ENCABEZADOS.indexOf("WhatsApp estudiante") + 1;
-    hoja.getRange(fila, colWa, 1, 2).setFormulas([[
-      formulaEnlace(enlaceWhatsApp(d.telefono, mensajeInforme(d, false)), "Enviar informe"),
-      formulaEnlace(enlaceWhatsApp(d.telefonoRep, mensajeInforme(d, true)), "Enviar informe")
+    hoja.getRange(fila, colWa, 1, 2).setRichTextValues([[
+      textoConEnlace("Enviar informe", enlaceWhatsApp(d.telefono, mensajeInforme(d, false))),
+      textoConEnlace("Enviar informe", enlaceWhatsApp(d.telefonoRep, mensajeInforme(d, true)))
     ]]);
 
     enviarCorreo(d);
@@ -170,8 +170,8 @@ function numero(v) {
 function enlaceWhatsApp(celular, mensaje) {
   return "https://wa.me/593" + celular.slice(1) + "?text=" + encodeURIComponent(mensaje);
 }
-function formulaEnlace(url, etiqueta) {
-  return '=HYPERLINK("' + url.replace(/"/g, "%22") + '","' + etiqueta + '")';
+function textoConEnlace(etiqueta, url) {
+  return SpreadsheetApp.newRichTextValue().setText(etiqueta).setLinkUrl(url).build();
 }
 
 /* Mensaje de WhatsApp con el informe (para el estudiante o el representante). */
