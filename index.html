@@ -171,7 +171,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
 .datos-rapidos strong{display:block;font-family:var(--fuente-titulos);font-size:1.25rem;color:var(--dorado)}
 .nota-privacidad{font-size:.85rem;color:#C9D3E8;margin:.9rem 0 0}
 
-/* Formulario opcional */
+/* Formulario de datos */
 .formulario h2{font-size:1.35rem}
 .formulario p.ayuda{margin:0 0 1rem;color:var(--gris-suave);font-size:.95rem}
 .campo{margin-bottom:.85rem}
@@ -182,6 +182,23 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
   background:var(--blanco);color:var(--azul);font-size:1rem
 }
 .campo input:focus,.campo select:focus{border-color:var(--dorado);outline:none;box-shadow:0 0 0 3px rgba(200,150,46,.25)}
+.campo .pista{display:block;font-size:.85rem;color:var(--gris-suave);margin-top:.25rem}
+.campo input.invalido{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.campo .error-campo{display:block;color:#B03A2E;font-weight:700;font-size:.9rem;margin-top:.3rem}
+.campo .error-campo:empty{display:none}
+.bloque-telefonos{background:var(--azul-claro);border-radius:14px;padding:.85rem .85rem .1rem;margin-bottom:.85rem}
+.bloque-telefonos p{margin:0 0 .7rem;color:var(--azul);font-weight:700;font-size:.95rem}
+.campo-check{display:flex;gap:.7rem;align-items:flex-start;background:var(--dorado-claro);border:2px solid var(--dorado);border-radius:14px;padding:.8rem .85rem;margin-bottom:.4rem}
+.campo-check.invalido{border-color:#C0392B}
+.campo-check input{width:24px;height:24px;flex:0 0 24px;margin:.1rem 0 0;accent-color:var(--azul)}
+.campo-check label{font-size:.92rem;line-height:1.4;color:var(--azul)}
+#error-autoriza{display:block;color:#B03A2E;font-weight:700;font-size:.9rem;margin:0 0 .85rem}
+#error-autoriza:empty{display:none}
+.estado-envio{border-radius:14px;padding:.75rem .9rem;font-weight:700;margin:0 0 .85rem;line-height:1.35}
+.estado-envio.enviando{background:var(--azul-claro);color:var(--azul)}
+.estado-envio.ok{background:#E6F6EC;color:#13693A}
+.estado-envio.error{background:#FDECEA;color:#9B2C22}
+.estado-envio button{margin-top:.5rem}
 
 /* Aviso para continuar un test guardado */
 .aviso-continuar{background:var(--dorado-claro);border:2px solid var(--dorado);}
@@ -512,7 +529,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
         <div class="parte-item"><strong>Parte 2 · Aptitudes</strong>18 ejercicios cortos de razonamiento verbal, numérico y lógico-abstracto. Aquí sí hay respuestas correctas.</div>
       </div>
       <p style="margin:0;color:#EAF0FB">Ten a mano papel y lápiz (sin calculadora). Responde con calma y con sinceridad.</p>
-      <p class="nota-privacidad">🔒 Tus respuestas se quedan en tu celular: no se envían a ningún lado.</p>
+      <p class="nota-privacidad">🔒 Al terminar, tus resultados se envían solo al Pre Equinoccio para preparar tu informe. No los compartimos con nadie más.</p>
     </div>
 
     <!-- Aviso si hay un test a medias guardado -->
@@ -526,12 +543,29 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
 
     <form class="tarjeta formulario" id="form-datos" novalidate>
       <h2>Antes de empezar</h2>
-      <p class="ayuda">Estos datos son opcionales. Solo sirven para poner tu nombre en tus resultados.</p>
+      <p class="ayuda">Necesitamos estos datos para enviarte a ti y a tu representante el informe de tus resultados. Los campos con <strong>*</strong> son obligatorios.</p>
 
       <div class="campo">
-        <label for="campo-nombre">Nombre o apodo <small>(opcional)</small></label>
-        <input id="campo-nombre" name="nombre" type="text" maxlength="40" autocomplete="given-name" placeholder="Ej.: Dani">
+        <label for="campo-nombre">Nombre y apellido *</label>
+        <input id="campo-nombre" name="nombre" type="text" maxlength="60" autocomplete="name" placeholder="Ej.: Daniela Pérez" required aria-describedby="error-nombre">
+        <span class="error-campo" id="error-nombre" aria-live="polite"></span>
       </div>
+
+      <div class="bloque-telefonos">
+        <p>📱 Números de celular (de preferencia con WhatsApp)</p>
+        <div class="campo">
+          <label for="campo-telefono">Tu número de celular *</label>
+          <input id="campo-telefono" name="telefono" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="Ej.: 0987654321" required aria-describedby="pista-telefono error-telefono">
+          <small class="pista" id="pista-telefono">10 dígitos, empieza con 09.</small>
+          <span class="error-campo" id="error-telefono" aria-live="polite"></span>
+        </div>
+        <div class="campo">
+          <label for="campo-telefono-rep">Celular de tu representante (papá, mamá o tutor) *</label>
+          <input id="campo-telefono-rep" name="telefonoRep" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="Ej.: 0991234567" required aria-describedby="error-telefono-rep">
+          <span class="error-campo" id="error-telefono-rep" aria-live="polite"></span>
+        </div>
+      </div>
+
       <div class="campo">
         <label for="campo-colegio">Colegio <small>(opcional)</small></label>
         <input id="campo-colegio" name="colegio" type="text" maxlength="70" autocomplete="off" placeholder="Ej.: U.E. Calderón">
@@ -545,6 +579,13 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
           <option value="Graduado">Ya me gradué</option>
         </select>
       </div>
+
+      <div class="campo-check" id="caja-autoriza">
+        <input id="campo-autoriza" name="autoriza" type="checkbox" required aria-describedby="error-autoriza">
+        <label for="campo-autoriza"><strong>Autorizo el uso de mis datos *</strong><br>
+          Autorizo al Preuniversitario Equinoccio a registrar mis datos personales, los números de contacto y los resultados de este test, y a usarlos únicamente con fines académicos y de orientación vocacional del Pre Equinoccio, incluido el envío del informe de resultados a mí y a mi representante. Declaro que mi representante conoce y está de acuerdo con este registro.</label>
+      </div>
+      <span id="error-autoriza" aria-live="polite"></span>
 
       <button type="submit" class="boton boton-dorado boton-bloque">¡Empezar test! 🚀</button>
     </form>
@@ -646,6 +687,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
     <p class="aviso-orientativo">⚠️ Este test es orientativo y no reemplaza una evaluación vocacional completa con un profesional. La Parte 2 es una muestra corta de aptitudes, no un examen completo.</p>
 
     <div class="tarjeta">
+      <div class="estado-envio oculto" id="estado-envio" role="status" aria-live="polite"></div>
       <div class="acciones-resultado">
         <button type="button" class="boton boton-azul boton-bloque" id="btn-descargar">📄 Descargar mis resultados</button>
         <a class="boton boton-whatsapp boton-bloque" id="btn-whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar mis resultados a Equinoccio por WhatsApp</a>
@@ -695,6 +737,12 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
 /* Número de WhatsApp de Equinoccio, con el 593 y sin el 0 inicial ni espacios.
    098 558 1849  →  593985581849 */
 const WHATSAPP_EQUINOCCIO = "593985581849";
+
+/* Dirección de la aplicación web de Google Apps Script que guarda cada resultado
+   en la hoja de Google Sheets y envía el aviso a edwiningav@gmail.com.
+   Pega aquí la URL que termina en /exec (entre comillas).
+   Si se deja vacía, el test funciona igual pero no envía nada. */
+const URL_REGISTRO_RESULTADOS = "";
 
 /* ---------------- PARTE 1: INTERESES ---------------- */
 
@@ -1061,14 +1109,20 @@ const TOTAL_ITEMS = LISTA_PREGUNTAS.length + LISTA_EJERCICIOS.length; // 78
 
 let estado = estadoInicial();
 
+function datosVacios() {
+  return { nombre: "", colegio: "", curso: "", telefono: "", telefonoRep: "", autoriza: false, fechaAutorizacion: null };
+}
+
 function estadoInicial() {
   return {
     etapa: "bienvenida",          // "bienvenida" | "test" | "pausa" | "resultados"
     pantalla: 0,                  // 0 a 8
     respuestas: {},               // Parte 1: { "R1": 3, ... }
     aptitudes: {},                // Parte 2: { "V1": 2, "N3": -1 (No lo sé), ... }
-    datos: { nombre: "", colegio: "", curso: "" },
-    fecha: null
+    datos: datosVacios(),
+    fecha: null,
+    idEnvio: null,                // identificador único del resultado (evita filas duplicadas)
+    enviado: false                // true cuando el resultado ya se envió al registro
   };
 }
 
@@ -1172,11 +1226,14 @@ function prepararBienvenida() {
   if (guardado && (Object.keys(guardado.respuestas).length > 0 || guardado.fecha)) {
     etapaGuardada = guardado.etapa;
     estado = Object.assign(estadoInicial(), guardado);
-    estado.datos = Object.assign({ nombre: "", colegio: "", curso: "" }, estado.datos);
+    estado.datos = Object.assign(datosVacios(), estado.datos);
     estado.aptitudes = estado.aptitudes || {};
     $("campo-nombre").value = estado.datos.nombre || "";
+    $("campo-telefono").value = estado.datos.telefono || "";
+    $("campo-telefono-rep").value = estado.datos.telefonoRep || "";
     $("campo-colegio").value = estado.datos.colegio || "";
     $("campo-curso").value = estado.datos.curso || "";
+    $("campo-autoriza").checked = !!estado.datos.autoriza;
     if (guardado.fecha) {
       $("texto-continuar").textContent = "Ya terminaste el test en este celular. ¿Quieres ver tus resultados otra vez?";
       $("btn-continuar").textContent = "Ver mis resultados";
@@ -1192,16 +1249,80 @@ function prepararBienvenida() {
   mostrarEtapa("bienvenida");
 }
 
+/* Acepta 0987654321, 098 765 4321, +593 98 765 4321 o 593987654321.
+   Devuelve el número en formato local (0987654321) o "" si no es válido. */
+function normalizarCelular(texto) {
+  let n = String(texto || "").replace(/[\s\-().]/g, "");
+  if (n.indexOf("+593") === 0) n = "0" + n.slice(4);
+  else if (/^593\d{9}$/.test(n)) n = "0" + n.slice(3);
+  return /^09\d{8}$/.test(n) ? n : "";
+}
+
 function leerDatosFormulario() {
+  const autoriza = $("campo-autoriza").checked;
   estado.datos = {
-    nombre: $("campo-nombre").value.trim(),
+    nombre: $("campo-nombre").value.trim().replace(/\s+/g, " "),
     colegio: $("campo-colegio").value.trim(),
-    curso: $("campo-curso").value
+    curso: $("campo-curso").value,
+    telefono: normalizarCelular($("campo-telefono").value) || $("campo-telefono").value.trim(),
+    telefonoRep: normalizarCelular($("campo-telefono-rep").value) || $("campo-telefono-rep").value.trim(),
+    autoriza: autoriza,
+    fechaAutorizacion: autoriza ? (estado.datos.fechaAutorizacion || new Date().toISOString()) : null
   };
 }
 
+function marcarError(idCampo, idError, mensaje) {
+  const campo = $(idCampo);
+  $(idError).textContent = mensaje || "";
+  if (campo.type === "checkbox") $("caja-autoriza").classList.toggle("invalido", !!mensaje);
+  else campo.classList.toggle("invalido", !!mensaje);
+  campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
+  return !mensaje;
+}
+
+/* Revisa los datos obligatorios. Si algo falta, muestra el aviso y lleva el foco al primer error. */
+function validarFormulario() {
+  const nombre = $("campo-nombre").value.trim();
+  const tel = normalizarCelular($("campo-telefono").value);
+  const telRep = normalizarCelular($("campo-telefono-rep").value);
+  const errores = [];
+
+  if (!marcarError("campo-nombre", "error-nombre", nombre.length < 3 ? "Escribe tu nombre y apellido." : "")) errores.push("campo-nombre");
+
+  let msgTel = "";
+  if (!$("campo-telefono").value.trim()) msgTel = "Escribe tu número de celular.";
+  else if (!tel) msgTel = "Revisa tu número: debe tener 10 dígitos y empezar con 09.";
+  if (!marcarError("campo-telefono", "error-telefono", msgTel)) errores.push("campo-telefono");
+
+  let msgRep = "";
+  if (!$("campo-telefono-rep").value.trim()) msgRep = "Escribe el celular de tu representante.";
+  else if (!telRep) msgRep = "Revisa el número: debe tener 10 dígitos y empezar con 09.";
+  else if (tel && telRep === tel) msgRep = "El número de tu representante debe ser distinto al tuyo.";
+  if (!marcarError("campo-telefono-rep", "error-telefono-rep", msgRep)) errores.push("campo-telefono-rep");
+
+  if (!marcarError("campo-autoriza", "error-autoriza", $("campo-autoriza").checked ? "" : "Para empezar, marca la casilla de autorización de uso de datos.")) errores.push("campo-autoriza");
+
+  if (errores.length) {
+    $("form-datos").scrollIntoView({ behavior: reducirMovimiento() ? "auto" : "smooth", block: "start" });
+    $(errores[0]).focus({ preventScroll: true });
+    return false;
+  }
+  return true;
+}
+
+// Quita el aviso de error en cuanto la persona corrige el campo
+["campo-nombre", "campo-telefono", "campo-telefono-rep"].forEach(function (id) {
+  $(id).addEventListener("input", function () {
+    if ($(id).classList.contains("invalido")) marcarError(id, "error-" + id.replace("campo-", ""), "");
+  });
+});
+$("campo-autoriza").addEventListener("change", function () {
+  if (this.checked) marcarError("campo-autoriza", "error-autoriza", "");
+});
+
 $("form-datos").addEventListener("submit", function (ev) {
   ev.preventDefault();
+  if (!validarFormulario()) return;
   leerDatosFormulario();
   // Si ya había terminado un test, "Empezar" arranca uno nuevo (conserva nombre/colegio/curso).
   // Si tenía uno a medias, se respeta su avance.
@@ -1215,6 +1336,8 @@ $("form-datos").addEventListener("submit", function (ev) {
 });
 
 $("btn-continuar").addEventListener("click", function () {
+  // Los tests guardados antes de este cambio no tienen teléfonos: se piden igual.
+  if (!validarFormulario()) return;
   leerDatosFormulario();
   if (estado.fecha) { mostrarResultados(); }
   else { continuarDesdeGuardado(); }
@@ -1667,6 +1790,9 @@ function mostrarResultados() {
 
   mostrarEtapa("resultados");
   guardar();
+
+  // --- Registro en la hoja de Google + aviso por correo ---
+  enviarResultados(r, apt);
   $("titulo-resultados").focus({ preventScroll: true });
 
   // Animar las barras después de mostrarlas
@@ -1674,6 +1800,79 @@ function mostrarResultados() {
     requestAnimationFrame(function () {
       document.querySelectorAll("#pantalla-resultados .barra-relleno").forEach(function (b) { b.style.width = b.dataset.ancho; });
     });
+  });
+}
+
+/* ---------------------------------------------------------------------
+   ENVÍO DEL RESULTADO AL REGISTRO (Google Sheets + correo)
+   Se envía una sola vez por test. Si falla (sin internet), se puede
+   reintentar con el botón o se reintenta al volver a abrir los resultados.
+   --------------------------------------------------------------------- */
+function pintarEstadoEnvio(tipo) {
+  const caja = $("estado-envio");
+  caja.className = "estado-envio " + tipo;
+  caja.innerHTML = "";
+  if (tipo === "enviando") caja.textContent = "⏳ Enviando tus resultados al Pre Equinoccio…";
+  else if (tipo === "ok") caja.textContent = "✅ ¡Listo! Tus resultados llegaron al Pre Equinoccio. Pronto te enviaremos tu informe a ti y a tu representante.";
+  else {
+    caja.appendChild(crear("span", "", "⚠️ No pudimos enviar tus resultados (revisa tu conexión a internet)."));
+    const btn = crear("button", "boton boton-borde boton-bloque", "Intentar de nuevo");
+    btn.type = "button";
+    btn.addEventListener("click", function () { mostrarResultados(); });
+    caja.appendChild(btn);
+  }
+}
+
+function datosParaRegistro(r, apt) {
+  const d = estado.datos;
+  const fila = {
+    id: estado.idEnvio,
+    fecha: estado.fecha,
+    nombre: d.nombre,
+    telefono: d.telefono,
+    telefonoRep: d.telefonoRep,
+    colegio: d.colegio,
+    curso: d.curso,
+    autoriza: d.autoriza ? "Sí" : "No",
+    fechaAutorizacion: d.fechaAutorizacion,
+    codigo: r.codigoTexto,
+    areasPrincipales: r.codigoNombres,
+    carreras: r.principales.slice(0, 3).map(function (a) {
+      return AREAS[a.letra].nombre + ": " + AREAS[a.letra].carreras.slice(0, 4).join(", ");
+    }).join(" | ")
+  };
+  ORDEN_AREAS.forEach(function (letra) {
+    const a = r.areas.filter(function (x) { return x.letra === letra; })[0];
+    fila["interes" + letra] = a.porcentaje;
+  });
+  ORDEN_APTITUDES.forEach(function (k) {
+    fila["aptitud" + k] = apt[k].aciertos + "/" + apt[k].total + " (" + NOMBRE_NIVEL[apt[k].nivel] + ")";
+  });
+  return fila;
+}
+
+function enviarResultados(r, apt) {
+  const caja = $("estado-envio");
+  if (!URL_REGISTRO_RESULTADOS) { caja.classList.add("oculto"); return; }
+  if (estado.enviado) { pintarEstadoEnvio("ok"); return; }
+  if (!estado.idEnvio) {
+    estado.idEnvio = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    guardar();
+  }
+  pintarEstadoEnvio("enviando");
+  // "no-cors" + text/plain: Google Apps Script recibe el dato sin bloqueos del navegador.
+  fetch(URL_REGISTRO_RESULTADOS, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(datosParaRegistro(r, apt)),
+    keepalive: true
+  }).then(function () {
+    estado.enviado = true;
+    guardar();
+    pintarEstadoEnvio("ok");
+  }).catch(function () {
+    pintarEstadoEnvio("error");
   });
 }
 
