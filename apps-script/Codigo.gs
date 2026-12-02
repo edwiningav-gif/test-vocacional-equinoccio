@@ -154,10 +154,10 @@ function prepararHoja() {
   const datos = R + "B2:" + L(ENCABEZADOS.indexOf("Curso") + 1); // B: Nombre ... F: Curso
   inv.getRange("A1").setValue("Estudiantes que aceptan invitaciones");
   inv.getRange("A2:D2").setValues([["Estudiante", "Celular del estudiante", "Colegio", "Curso"]]);
-  inv.getRange("A3").setFormula('=IFERROR(CHOOSECOLS(FILTER(' + datos + ',' + R + L(colEst) + '2:' + L(colEst) + '="Sí"),1,2,4,5),"Todavía nadie")');
+  ponerFormula(inv.getRange("A3"), '=IFERROR(CHOOSECOLS(FILTER(' + datos + ',' + R + L(colEst) + '2:' + L(colEst) + '="Sí"),1,2,4,5),"Todavía nadie")');
   inv.getRange("F1").setValue("Representantes que aceptan invitaciones");
   inv.getRange("F2:I2").setValues([["Estudiante", "Celular del representante", "Colegio", "Curso"]]);
-  inv.getRange("F3").setFormula('=IFERROR(CHOOSECOLS(FILTER(' + datos + ',' + R + L(colRep) + '2:' + L(colRep) + '="Sí"),1,3,4,5),"Todavía nadie")');
+  ponerFormula(inv.getRange("F3"), '=IFERROR(CHOOSECOLS(FILTER(' + datos + ',' + R + L(colRep) + '2:' + L(colRep) + '="Sí"),1,3,4,5),"Todavía nadie")');
   inv.getRange("A1:I1").setFontWeight("bold").setFontSize(12).setFontColor("#0B1F4B");
   [inv.getRange("A2:D2"), inv.getRange("F2:I2")].forEach(function (r) {
     r.setFontWeight("bold").setBackground("#0B1F4B").setFontColor("#FFFFFF");
@@ -169,6 +169,17 @@ function prepararHoja() {
   inv.setColumnWidth(5, 30);
   inv.getRange("A1").setNote("Esta pestaña se llena sola con los \"Sí\" de la pestaña Resultados. No escribas aquí.");
   console.log("Hoja preparada.");
+}
+
+/* Escribe la fórmula con comas; si la configuración regional de la hoja
+   usa punto y coma y sale #ERROR!, la vuelve a escribir con ";". */
+function ponerFormula(celda, formula) {
+  celda.setFormula(formula);
+  SpreadsheetApp.flush();
+  if (celda.getDisplayValue() === "#ERROR!") {
+    celda.setFormula(formula.replace(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/g, ";"));
+    SpreadsheetApp.flush();
+  }
 }
 
 function letraColumna(n) {
