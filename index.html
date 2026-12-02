@@ -200,6 +200,14 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
 .aviso-privacidad h3{font-size:1rem;margin:.8rem 0 .3rem}
 .aviso-privacidad p,.aviso-privacidad li{font-size:.88rem;line-height:1.45;margin:.25rem 0}
 .aviso-privacidad ul{padding-left:1.1rem;margin:.25rem 0 .6rem}
+.campo label.check-pendiente{display:flex;gap:.55rem;align-items:center;margin:.5rem 0 0;font-size:.9rem;font-weight:600;color:var(--gris-texto);cursor:pointer}
+.campo .check-pendiente input{width:22px;height:22px;min-height:0;flex:0 0 22px;margin:0;padding:0;accent-color:var(--azul)}
+.aviso-pendiente{background:#FFF4E0;border:2px solid var(--dorado);border-radius:12px;padding:.6rem .75rem;margin-top:.5rem;color:var(--azul);font-size:.9rem;line-height:1.4}
+.pausa.faltan h1{color:var(--azul)}
+.faltan .campo{text-align:left}
+.faltan .enlace-sin-registro{background:none;border:none;color:var(--gris-suave);text-decoration:underline;font-size:.92rem;margin-top:.9rem;cursor:pointer;padding:.4rem}
+.confirmar-sin-registro{background:#FDECEA;border:2px solid #C0392B;border-radius:14px;padding:.85rem;margin-top:.9rem;text-align:left;color:#7B241C}
+.confirmar-sin-registro p{margin:0 0 .7rem}
 .estado-envio{border-radius:14px;padding:.75rem .9rem;font-weight:700;margin:0 0 .85rem;line-height:1.35}
 .estado-envio.enviando{background:var(--azul-claro);color:var(--azul)}
 .estado-envio.ok{background:#E6F6EC;color:#13693A}
@@ -562,13 +570,18 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
         <div class="campo">
           <label for="campo-telefono">Tu número de celular *</label>
           <input id="campo-telefono" name="telefono" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="Ej.: 0987654321" required aria-describedby="pista-telefono error-telefono">
-          <small class="pista" id="pista-telefono">10 dígitos, empieza con 09.</small>
+          <small class="pista" id="pista-telefono">10 dígitos, empieza con 09. Lo ves en WhatsApp → Ajustes → tu foto de perfil.</small>
           <span class="error-campo" id="error-telefono" aria-live="polite"></span>
+          <label class="check-pendiente"><input type="checkbox" id="pend-telefono"> No recuerdo mi número ahora (lo escribo al terminar)</label>
+          <div class="aviso-pendiente oculto" id="aviso-pend-telefono">⚠️ Tu número es <strong>casi obligatorio</strong>: sin él no podemos enviarte tu informe. Te lo volveremos a pedir al terminar el test.</div>
         </div>
         <div class="campo">
           <label for="campo-telefono-rep">Celular de tu representante (papá, mamá o tutor) *</label>
           <input id="campo-telefono-rep" name="telefonoRep" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="Ej.: 0991234567" required aria-describedby="error-telefono-rep">
+          <small class="pista">Búscalo en tus contactos o en el chat de WhatsApp con tu representante.</small>
           <span class="error-campo" id="error-telefono-rep" aria-live="polite"></span>
+          <label class="check-pendiente"><input type="checkbox" id="pend-telefono-rep"> No sé su número ahora (lo escribo al terminar)</label>
+          <div class="aviso-pendiente oculto" id="aviso-pend-telefono-rep">⚠️ Este dato es <strong>casi obligatorio</strong>: el informe también se envía a tu representante. Pídele su número mientras haces el test; te lo volveremos a pedir al terminar.</div>
         </div>
       </div>
 
@@ -687,6 +700,41 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
       <div class="fila-botones">
         <button type="button" class="boton boton-dorado" id="btn-ir-parte2">¡Vamos a la Parte 2! 🚀</button>
         <button type="button" class="boton boton-borde" id="btn-volver-parte1">← Volver a la Parte 1</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FALTAN NÚMEROS ===================== -->
+  <section id="pantalla-faltan" class="oculto" aria-labelledby="titulo-faltan">
+    <div class="tarjeta pausa faltan">
+      <div class="hero-matty">
+        <img class="matty-rebota" data-img="matty" alt="Matty" onerror="this.style.display='none'">
+        <p class="globo">¡Terminaste! 🎉 Solo falta un paso para ver tus resultados.</p>
+      </div>
+      <h1 id="titulo-faltan" tabindex="-1">Completa tus datos</h1>
+      <p>Para registrar tu test y enviarte el informe a ti y a tu representante necesitamos este dato. <strong>Es casi obligatorio</strong>: escríbelo ahora si ya lo tienes.</p>
+      <form id="form-faltan" novalidate>
+        <div class="campo oculto" id="faltan-campo-telefono">
+          <label for="faltan-telefono">Tu número de celular *</label>
+          <input id="faltan-telefono" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="Ej.: 0987654321" aria-describedby="error-faltan-telefono">
+          <small class="pista">Lo ves en WhatsApp → Ajustes → tu foto de perfil.</small>
+          <span class="error-campo" id="error-faltan-telefono" aria-live="polite"></span>
+        </div>
+        <div class="campo oculto" id="faltan-campo-telefono-rep">
+          <label for="faltan-telefono-rep">Celular de tu representante *</label>
+          <input id="faltan-telefono-rep" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="Ej.: 0991234567" aria-describedby="error-faltan-telefono-rep">
+          <small class="pista">Búscalo en tus contactos o en el chat de WhatsApp con tu representante.</small>
+          <span class="error-campo" id="error-faltan-telefono-rep" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="boton boton-dorado boton-bloque">Guardar y ver mis resultados ✅</button>
+      </form>
+      <button type="button" class="enlace-sin-registro" id="btn-no-conozco">No conozco el número</button>
+      <div class="confirmar-sin-registro oculto" id="confirmar-sin-registro" role="alert">
+        <p><strong>¿Seguro?</strong> Si continúas sin el número, <strong>no registraremos tu test</strong> y <strong>ni tú ni tu representante recibirán el informe</strong> por WhatsApp. Podrás ver tus resultados solo en este celular.</p>
+        <div class="fila-botones">
+          <button type="button" class="boton boton-azul" id="btn-intentar-numero">Mejor escribo el número</button>
+          <button type="button" class="boton boton-borde" id="btn-ver-sin-registro">Ver resultados sin registrar</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1155,7 +1203,7 @@ const TOTAL_ITEMS = LISTA_PREGUNTAS.length + LISTA_EJERCICIOS.length; // 78
 let estado = estadoInicial();
 
 function datosVacios() {
-  return { nombre: "", colegio: "", curso: "", telefono: "", telefonoRep: "", autoriza: false, edad15: false, promociones: false, fechaAutorizacion: null };
+  return { nombre: "", colegio: "", curso: "", telefono: "", telefonoRep: "", pendTelefono: false, pendTelefonoRep: false, autoriza: false, edad15: false, promociones: false, fechaAutorizacion: null };
 }
 
 function estadoInicial() {
@@ -1167,7 +1215,8 @@ function estadoInicial() {
     datos: datosVacios(),
     fecha: null,
     idEnvio: null,                // identificador único del resultado (evita filas duplicadas)
-    enviado: false                // true cuando el resultado ya se envió al registro
+    enviado: false,               // true cuando el resultado ya se envió al registro
+    sinRegistro: false            // true si eligió ver resultados sin dar los números
   };
 }
 
@@ -1256,6 +1305,7 @@ function mostrarEtapa(etapa) {
   $("pantalla-bienvenida").classList.toggle("oculto", etapa !== "bienvenida");
   $("pantalla-test").classList.toggle("oculto", etapa !== "test");
   $("pantalla-pausa").classList.toggle("oculto", etapa !== "pausa");
+  $("pantalla-faltan").classList.toggle("oculto", etapa !== "faltan");
   $("pantalla-resultados").classList.toggle("oculto", etapa !== "resultados");
   window.scrollTo(0, 0);
 }
@@ -1278,6 +1328,9 @@ function prepararBienvenida() {
     $("campo-telefono-rep").value = estado.datos.telefonoRep || "";
     $("campo-colegio").value = estado.datos.colegio || "";
     $("campo-curso").value = estado.datos.curso || "";
+    $("pend-telefono").checked = !!estado.datos.pendTelefono;
+    $("pend-telefono-rep").checked = !!estado.datos.pendTelefonoRep;
+    actualizarPendientes();
     $("campo-autoriza").checked = !!estado.datos.autoriza;
     $("campo-edad").checked = !!estado.datos.edad15;
     $("campo-promociones").checked = !!estado.datos.promociones;
@@ -1311,8 +1364,10 @@ function leerDatosFormulario() {
     nombre: $("campo-nombre").value.trim().replace(/\s+/g, " "),
     colegio: $("campo-colegio").value.trim(),
     curso: $("campo-curso").value,
-    telefono: normalizarCelular($("campo-telefono").value) || $("campo-telefono").value.trim(),
-    telefonoRep: normalizarCelular($("campo-telefono-rep").value) || $("campo-telefono-rep").value.trim(),
+    telefono: $("pend-telefono").checked ? "" : (normalizarCelular($("campo-telefono").value) || $("campo-telefono").value.trim()),
+    telefonoRep: $("pend-telefono-rep").checked ? "" : (normalizarCelular($("campo-telefono-rep").value) || $("campo-telefono-rep").value.trim()),
+    pendTelefono: $("pend-telefono").checked,
+    pendTelefonoRep: $("pend-telefono-rep").checked,
     autoriza: autoriza,
     edad15: $("campo-edad").checked,
     promociones: $("campo-promociones").checked,
@@ -1338,13 +1393,16 @@ function validarFormulario() {
 
   if (!marcarError("campo-nombre", "error-nombre", nombre.length < 3 ? "Escribe tu nombre y apellido." : "")) errores.push("campo-nombre");
 
+  const pendTel = $("pend-telefono").checked, pendRep = $("pend-telefono-rep").checked;
   let msgTel = "";
-  if (!$("campo-telefono").value.trim()) msgTel = "Escribe tu número de celular.";
+  if (pendTel) msgTel = "";
+  else if (!$("campo-telefono").value.trim()) msgTel = "Escribe tu número de celular (o marca que no lo recuerdas ahora).";
   else if (!tel) msgTel = "Revisa tu número: debe tener 10 dígitos y empezar con 09.";
   if (!marcarError("campo-telefono", "error-telefono", msgTel)) errores.push("campo-telefono");
 
   let msgRep = "";
-  if (!$("campo-telefono-rep").value.trim()) msgRep = "Escribe el celular de tu representante.";
+  if (pendRep) msgRep = "";
+  else if (!$("campo-telefono-rep").value.trim()) msgRep = "Escribe el celular de tu representante (o marca que no lo sabes ahora).";
   else if (!telRep) msgRep = "Revisa el número: debe tener 10 dígitos y empezar con 09.";
   else if (tel && telRep === tel) msgRep = "El número de tu representante debe ser distinto al tuyo.";
   if (!marcarError("campo-telefono-rep", "error-telefono-rep", msgRep)) errores.push("campo-telefono-rep");
@@ -1366,6 +1424,18 @@ function validarFormulario() {
     if ($(id).classList.contains("invalido")) marcarError(id, "error-" + id.replace("campo-", ""), "");
   });
 });
+/* Casillas "no lo sé ahora": muestran el aviso y desactivan el campo */
+function actualizarPendientes() {
+  [["pend-telefono", "campo-telefono", "aviso-pend-telefono", "error-telefono"],
+   ["pend-telefono-rep", "campo-telefono-rep", "aviso-pend-telefono-rep", "error-telefono-rep"]].forEach(function (x) {
+    const marcado = $(x[0]).checked;
+    $(x[1]).disabled = marcado;
+    if (marcado) { $(x[1]).value = ""; marcarError(x[1], x[3], ""); }
+    $(x[2]).classList.toggle("oculto", !marcado);
+  });
+}
+["pend-telefono", "pend-telefono-rep"].forEach(function (id) { $(id).addEventListener("change", actualizarPendientes); });
+
 ["autoriza", "edad"].forEach(function (k) {
   $("campo-" + k).addEventListener("change", function () {
     if (this.checked) marcarError("campo-" + k, "error-" + k, "");
@@ -1391,7 +1461,7 @@ $("btn-continuar").addEventListener("click", function () {
   // Los tests guardados antes de este cambio no tienen teléfonos: se piden igual.
   if (!validarFormulario()) return;
   leerDatosFormulario();
-  if (estado.fecha) { mostrarResultados(); }
+  if (estado.fecha) { terminarTest(); }
   else { continuarDesdeGuardado(); }
 });
 
@@ -1405,6 +1475,7 @@ $("btn-empezar-de-nuevo").addEventListener("click", function () {
   estado = estadoInicial();
   etapaGuardada = null;
   $("form-datos").reset();
+  actualizarPendientes();
   $("aviso-continuar").classList.add("oculto");
   $("campo-nombre").focus();
 });
@@ -1582,7 +1653,7 @@ $("form-preguntas").addEventListener("submit", function (ev) {
     guardar();
   } else {
     estado.fecha = new Date().toISOString();
-    mostrarResultados();
+    terminarTest();
   }
 });
 
@@ -1673,6 +1744,77 @@ const NOMBRE_NIVEL = { alto: "Alto", medio: "Medio", desarrollo: "En desarrollo"
 /* ---------------------------------------------------------------------
    PANTALLA DE RESULTADOS
    --------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------
+   AL TERMINAR: si falta algún número, se pide otra vez antes de los resultados
+   --------------------------------------------------------------------- */
+function faltanTelefonos() {
+  return !normalizarCelular(estado.datos.telefono) || !normalizarCelular(estado.datos.telefonoRep);
+}
+
+function terminarTest() {
+  if (faltanTelefonos() && !estado.sinRegistro) mostrarFaltan();
+  else mostrarResultados();
+}
+
+function mostrarFaltan() {
+  const d = estado.datos;
+  $("faltan-campo-telefono").classList.toggle("oculto", !!normalizarCelular(d.telefono));
+  $("faltan-campo-telefono-rep").classList.toggle("oculto", !!normalizarCelular(d.telefonoRep));
+  $("confirmar-sin-registro").classList.add("oculto");
+  $("btn-no-conozco").classList.remove("oculto");
+  mostrarEtapa("faltan");
+  guardar();
+  $("titulo-faltan").focus({ preventScroll: true });
+}
+
+$("form-faltan").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  const d = estado.datos;
+  const pideTel = !$("faltan-campo-telefono").classList.contains("oculto");
+  const pideRep = !$("faltan-campo-telefono-rep").classList.contains("oculto");
+  const tel = pideTel ? normalizarCelular($("faltan-telefono").value) : d.telefono;
+  const rep = pideRep ? normalizarCelular($("faltan-telefono-rep").value) : d.telefonoRep;
+  let ok = true;
+  if (pideTel) ok = marcarError("faltan-telefono", "error-faltan-telefono",
+    !$("faltan-telefono").value.trim() ? "Escribe tu número de celular." : (!tel ? "Revisa tu número: debe tener 10 dígitos y empezar con 09." : "")) && ok;
+  if (pideRep) ok = marcarError("faltan-telefono-rep", "error-faltan-telefono-rep",
+    !$("faltan-telefono-rep").value.trim() ? "Escribe el celular de tu representante." :
+    (!rep ? "Revisa el número: debe tener 10 dígitos y empezar con 09." : (tel && rep === tel ? "El número de tu representante debe ser distinto al tuyo." : ""))) && ok;
+  if (!ok) {
+    const primero = document.querySelector("#form-faltan input.invalido");
+    if (primero) primero.focus();
+    return;
+  }
+  d.telefono = tel; d.telefonoRep = rep;
+  d.pendTelefono = false; d.pendTelefonoRep = false;
+  estado.sinRegistro = false;
+  guardar();
+  mostrarResultados();
+});
+
+["faltan-telefono", "faltan-telefono-rep"].forEach(function (id) {
+  $(id).addEventListener("input", function () {
+    if ($(id).classList.contains("invalido")) marcarError(id, "error-" + id, "");
+  });
+});
+
+$("btn-no-conozco").addEventListener("click", function () {
+  $("confirmar-sin-registro").classList.remove("oculto");
+  this.classList.add("oculto");
+  $("btn-intentar-numero").focus();
+});
+$("btn-intentar-numero").addEventListener("click", function () {
+  $("confirmar-sin-registro").classList.add("oculto");
+  $("btn-no-conozco").classList.remove("oculto");
+  const visible = document.querySelector("#form-faltan .campo:not(.oculto) input");
+  if (visible) visible.focus();
+});
+$("btn-ver-sin-registro").addEventListener("click", function () {
+  estado.sinRegistro = true;
+  guardar();
+  mostrarResultados();
+});
+
 function mostrarResultados() {
   const r = calcularIntereses();
   const apt = calcularAptitudes();
@@ -1865,6 +2007,14 @@ function pintarEstadoEnvio(tipo) {
   caja.className = "estado-envio " + tipo;
   caja.innerHTML = "";
   if (tipo === "enviando") caja.textContent = "⏳ Enviando tus resultados al Pre Equinoccio…";
+  else if (tipo === "sinregistro") {
+    caja.className = "estado-envio error";
+    caja.appendChild(crear("span", "", "📵 Tus resultados no se registraron porque falta un número de celular. Sin él, no podemos enviarte el informe ni a ti ni a tu representante."));
+    const btnReg = crear("button", "boton boton-dorado boton-bloque", "Ya tengo el número: registrar mis resultados");
+    btnReg.type = "button";
+    btnReg.addEventListener("click", function () { estado.sinRegistro = false; mostrarFaltan(); });
+    caja.appendChild(btnReg);
+  }
   else if (tipo === "ok") caja.textContent = "✅ ¡Listo! Tus resultados llegaron al Pre Equinoccio. Pronto te enviaremos tu informe por WhatsApp a ti y a tu representante.";
   else {
     caja.appendChild(crear("span", "", "⚠️ No pudimos enviar tus resultados (revisa tu conexión a internet)."));
@@ -1908,6 +2058,7 @@ function datosParaRegistro(r, apt) {
 function enviarResultados(r, apt) {
   const caja = $("estado-envio");
   if (!URL_REGISTRO_RESULTADOS) { caja.classList.add("oculto"); return; }
+  if (faltanTelefonos()) { pintarEstadoEnvio("sinregistro"); return; }
   if (estado.enviado) { pintarEstadoEnvio("ok"); return; }
   if (!estado.idEnvio) {
     estado.idEnvio = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
@@ -2063,6 +2214,7 @@ $("btn-reiniciar").addEventListener("click", function () {
   estado = estadoInicial();
   etapaGuardada = null;
   $("form-datos").reset();
+  actualizarPendientes();
   $("aviso-continuar").classList.add("oculto");
   mostrarEtapa("bienvenida");
   $("titulo-bienvenida").focus({ preventScroll: true });
